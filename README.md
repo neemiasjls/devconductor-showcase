@@ -17,8 +17,8 @@ Junta projetos abertos conhecidos (skills e agentes da comunidade) com uma camad
 | | |
 |---|---|
 | **11** plugins | núcleo, especialistas por linguagem, segurança, design e mapa do código |
-| **Agentes por função** | cada um com modelo e nível de esforço próprios |
-| **300+** testes | rodando no GitHub Actions em Linux e Windows a cada envio |
+| **24** agentes por função | cada um com modelo e nível de esforço próprios |
+| **1.500+** testes | rodando no computador antes de cada envio e no GitHub Actions (Linux e Windows) |
 
 ---
 
@@ -54,11 +54,17 @@ Soma tokens por sessão e por modelo, incluindo os subagentes, sem contar a mesm
 ### Verificação de segurança de skills
 Toda skill nova passa por um verificador (adaptado do da Sentry) que lê scripts em subpastas, em Node e PowerShell, antes de ser usada. Outro hook confere o que já está instalado.
 
+### Segunda opinião de outro modelo
+Mudanças importantes podem passar por uma revisão do Codex (OpenAI), com o modelo escolhido pela criticidade: um mais leve na rotina e um mais forte quando a mudança é crítica.
+
+### Segurança dos projetos
+Varredura de segredos e de código inseguro (separando o que está versionado do que é só local e juntando o mesmo segredo num achado só), auditoria do projeto (OWASP, dependências, segredos) e um roteiro de teste de invasão contra o sistema rodando na própria máquina.
+
 ### Memória e continuidade
 Retomada entre sessões (onde paramos, o que falta) e troca de turno com outra ferramenta de IA quando o limite de uso acaba.
 
 ### Publicação com vitrine
-Envia o repositório e, quando o projeto pede, gera uma vitrine pública separada, sem histórico e com varredura de dados sensíveis antes de publicar.
+Envia o repositório e, quando o projeto pede, gera uma vitrine pública separada, sem histórico e com varredura de dados sensíveis antes de publicar. Sites publicados saem com cabeçalhos de segurança (CSP) e a publicação é barrada se o build levar `.git`, `.env` ou mapas de código.
 
 ### Licenças em ordem
 Cada arquivo de terceiros tem origem, commit e licença registrados, com crédito no `NOTICE`.
@@ -71,7 +77,7 @@ Cada arquivo de terceiros tem origem, commit e licença registrados, com crédit
 |---|---|
 | **núcleo** | agentes por função, memória, publicação, roteamento de modelo e verificação de segurança |
 | **stacks** (.NET, Java, TypeScript, Python, banco) | especialistas por linguagem e banco, selecionados de projetos abertos |
-| **segurança** | código seguro no backend e no frontend e auditoria (OWASP, dependências, segredos) |
+| **segurança** | código seguro no backend e no frontend, varredura de segredos e de código, auditoria (OWASP, dependências) e teste de invasão local |
 | **landing pages** | fluxo completo de landing page, da coleta à publicação, com skills de design travadas por etapa |
 | **estúdio de design** | estudos de movimento em React + GSAP, testados no computador, no celular e com movimento reduzido |
 | **telas de sistema** | telas em React com padrões brasileiros testados (CPF, CNPJ, CEP, dinheiro, datas) |
@@ -83,7 +89,7 @@ O método de trabalho (brainstorm, plano, TDD e revisão) vem do plugin aberto *
 
 ## Qualidade
 
-- **Mais de 300 testes** com `node --test`, no GitHub Actions, em Linux e Windows, a cada envio.
+- **Mais de 1.500 testes** com `node --test`, rodados no computador antes de cada envio e no GitHub Actions (Linux, dividido em 10 grupos paralelos, e Windows).
 - Cada plugin passa pela validação oficial do Claude Code; um teste barra plugin alterado sem versão nova.
 - Arquivos de terceiros só entram com origem, commit e licença registrados.
 
