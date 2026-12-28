@@ -8,7 +8,6 @@ Junta projetos abertos conhecidos (skills e agentes da comunidade) com uma camad
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-Node_22-F7DF1E?logo=javascript&logoColor=black)
 ![Claude Code](https://img.shields.io/badge/Claude_Code-plugins-D97757)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-Linux_e_Windows-2088FF?logo=githubactions&logoColor=white)
 
 ---
 
@@ -16,9 +15,9 @@ Junta projetos abertos conhecidos (skills e agentes da comunidade) com uma camad
 
 | | |
 |---|---|
-| **11** plugins | núcleo, especialistas por linguagem, segurança, design e mapa do código |
-| **24** agentes por função | cada um com modelo e nível de esforço próprios |
-| **1.500+** testes | rodando no computador antes de cada envio e no GitHub Actions (Linux e Windows) |
+| **7** plugins | núcleo, landing pages, telas de sistema, estúdio de movimento, segurança, banco e mapa do código |
+| **10** agentes por função | cada um com modelo e nível de esforço próprios; só existe agente que sabe, usa ou deixa de ver algo diferente |
+| **2.500+** testes | rodados no computador antes de cada envio |
 
 ---
 
@@ -33,7 +32,7 @@ flowchart LR
     SI --> RV
     RV -->|"achou falha"| EX
     RV --> TS["Testador"]
-    TS --> PB["Publicador"]
+    TS --> PB["Publicação\n(só com pedido)"]
 ```
 
 Planejar, executar, revisar e decidir a estrutura ficam com o modelo mais forte. Pesquisa, tarefas mecânicas e testes de tela vão para modelos mais baratos. Assim o custo acompanha a dificuldade de cada parte, e não a do pedido inteiro.
@@ -43,10 +42,13 @@ Planejar, executar, revisar e decidir a estrutura ficam com o modelo mais forte.
 ## O que ele faz
 
 ### Agentes por função com roteamento de modelo
-Agentes (planejador, executor, revisor, caçador de falha, arquiteto, pesquisador, testador, publicador e outros), cada um com o modelo e o esforço que a função pede.
+Agentes (planejador, executor, revisor, pesquisador, testador, auditor de segurança, artista de cena 3D e outros), cada um com o modelo e o esforço que a função pede.
+
+### Crítico que não viu o trabalho
+Imagem, seção ou página é julgada por um agente novo a cada volta, que não sabe como foi feita nem a nota anterior. Ele compara com a referência na mesma régua e aponta só o ponto mais fraco.
 
 ### Contexto sob medida
-Um hook lê os arquivos do projeto (`.csproj`, `package.json`, `pom.xml`, `.py`...) e liga **só** os plugins daquela stack. O agente não carrega instruções de linguagens que o projeto nem usa.
+Um hook lê os arquivos do projeto (`.csproj`, `package.json`, `pom.xml`, `.py`...) e liga **só** os plugins que servem a ele. O agente não carrega instruções do que o projeto nem usa.
 
 ### Medição de uso e custo
 Soma tokens por sessão e por modelo, incluindo os subagentes, sem contar a mesma resposta duas vezes. Também mede quanto cada plugin pesa no contexto.
@@ -76,20 +78,20 @@ Cada arquivo de terceiros tem origem, commit e licença registrados, com crédit
 | Plugin | O que tem |
 |---|---|
 | **núcleo** | agentes por função, memória, publicação, roteamento de modelo e verificação de segurança |
-| **stacks** (.NET, Java, TypeScript, Python, banco) | especialistas por linguagem e banco, selecionados de projetos abertos |
+| **banco** | boas práticas de Postgres, selecionadas de projeto aberto |
 | **segurança** | código seguro no backend e no frontend, varredura de segredos e de código, auditoria (OWASP, dependências) e teste de invasão local |
-| **landing pages** | fluxo completo de landing page, da coleta à publicação, com skills de design travadas por etapa |
+| **landing pages** | fluxo completo de landing page, da coleta à publicação, com skills de design travadas por etapa, crítico visual e cenas 3D no Blender |
 | **estúdio de design** | estudos de movimento em React + GSAP, testados no computador, no celular e com movimento reduzido |
-| **telas de sistema** | telas em React com padrões brasileiros testados (CPF, CNPJ, CEP, dinheiro, datas) |
+| **telas de sistema** | telas em React prontas para adaptar (resumo, cadastro, pedidos, contas, agenda, quadro e relatório), com padrões brasileiros testados (CPF, CNPJ, CEP, dinheiro, datas), e 53 paletas de cor numa galeria para ver, mudar e copiar |
 | **mapa do código** | grafo do código que o agente consulta antes de abrir dezenas de arquivos |
 
-O método de trabalho (brainstorm, plano, TDD e revisão) vem do plugin aberto *superpowers*.
+O método de trabalho (conversa inicial, causa antes do conserto, teste antes do código e prova) é do próprio kit.
 
 ---
 
 ## Qualidade
 
-- **Mais de 1.500 testes** com `node --test`, rodados no computador antes de cada envio e no GitHub Actions (Linux, dividido em 10 grupos paralelos, e Windows).
+- **Mais de 2.500 testes** com `node --test`, rodados no computador antes de cada envio, inclusive testes no navegador (celular, larguras e movimento reduzido).
 - Cada plugin passa pela validação oficial do Claude Code; um teste barra plugin alterado sem versão nova.
 - Arquivos de terceiros só entram com origem, commit e licença registrados.
 
