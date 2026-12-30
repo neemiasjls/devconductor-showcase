@@ -25,14 +25,14 @@ Junta projetos abertos conhecidos (skills e agentes da comunidade) com uma camad
 
 ```mermaid
 flowchart LR
-    P["Pedido"] --> PL["Planejador\n(modelo mais forte)"]
+    P["Pedido"] --> PL["Planejador<br/>(modelo mais forte)"]
     PL --> EX["Executor"]
-    PL -.->|"parte simples\ne já decidida"| SI["Tarefas simples\n(modelo mais barato)"]
+    PL -.->|"parte simples<br/>e já decidida"| SI["Tarefas simples<br/>(modelo mais barato)"]
     EX --> RV["Revisor"]
     SI --> RV
     RV -->|"achou falha"| EX
     RV --> TS["Testador"]
-    TS --> PB["Publicação\n(só com pedido)"]
+    TS --> PB["Publicação<br/>(só com pedido)"]
 ```
 
 Planejar, executar, revisar e decidir a estrutura ficam com o modelo mais forte. Pesquisa, tarefas mecânicas e testes de tela vão para modelos mais baratos. Assim o custo acompanha a dificuldade de cada parte, e não a do pedido inteiro.
@@ -56,14 +56,17 @@ Soma tokens por sessão e por modelo, incluindo os subagentes, sem contar a mesm
 ### Verificação de segurança de skills
 Toda skill nova passa por um verificador (adaptado do da Sentry) que lê scripts em subpastas, em Node e PowerShell, antes de ser usada. Outro hook confere o que já está instalado.
 
-### Segunda opinião de outro modelo
-Mudanças importantes podem passar por uma revisão do Codex (OpenAI), com o modelo escolhido pela criticidade: um mais leve na rotina e um mais forte quando a mudança é crítica.
+### Mais de uma IA no mesmo trabalho
+O Claude planeja, decide e confere. O Codex (OpenAI) revisa as mudanças importantes e também constrói partes já decididas, com o modelo escolhido pela criticidade. O Gemini (Google) entra como terceira opinião em revisões pontuais. Quem fez nunca é quem aprova.
 
 ### Segurança dos projetos
 Varredura de segredos e de código inseguro (separando o que está versionado do que é só local e juntando o mesmo segredo num achado só), auditoria do projeto (OWASP, dependências, segredos) e um roteiro de teste de invasão contra o sistema rodando na própria máquina.
 
 ### Memória e continuidade
-Retomada entre sessões (onde paramos, o que falta) e troca de turno com outra ferramenta de IA quando o limite de uso acaba.
+Retomada entre sessões (onde paramos, o que falta) e troca de turno com outra ferramenta de IA quando o limite de uso acaba. Quando a conversa fica longa, o kit salva o ponto e avisa a hora de limpar, e a próxima começa de onde a anterior parou.
+
+### Site conferido como uma pessoa usaria
+Antes de publicar, scripts abrem a página no navegador, rolam quadro a quadro, usam só o teclado, passam o mouse e medem várias larguras. Procuram botão coberto, link morto, letra cortada no meio da animação e movimento em excesso.
 
 ### Publicação com vitrine
 Envia o repositório e, quando o projeto pede, gera uma vitrine pública separada, sem histórico e com varredura de dados sensíveis antes de publicar. Sites publicados saem com cabeçalhos de segurança (CSP) e a publicação é barrada se o build levar `.git`, `.env` ou mapas de código.
