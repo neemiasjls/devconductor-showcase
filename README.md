@@ -41,54 +41,46 @@ Planejar, executar, revisar e decidir a estrutura ficam com o modelo mais forte.
 
 ## O que ele faz
 
-### Agentes por função com roteamento de modelo
-Agentes (planejador, executor, revisor, pesquisador, testador, auditor de segurança, artista de cena 3D e outros), cada um com o modelo e o esforço que a função pede.
-
-### Crítico que não viu o trabalho
-Imagem, seção ou página é julgada por um agente novo a cada volta, que não sabe como foi feita nem a nota anterior. Ele compara com a referência na mesma régua e aponta só o ponto mais fraco.
-
-### Contexto sob medida
-Um hook lê os arquivos do projeto (`.csproj`, `package.json`, `pom.xml`, `.py`...) e liga **só** os plugins que servem a ele. O agente não carrega instruções do que o projeto nem usa.
-
-### Medição de uso e custo
-Soma tokens por sessão e por modelo, incluindo os subagentes, sem contar a mesma resposta duas vezes. Também mede quanto cada plugin pesa no contexto.
-
-### Verificação de segurança de skills
-Toda skill nova passa por um verificador (adaptado do da Sentry) que lê scripts em subpastas, em Node e PowerShell, antes de ser usada. Outro hook confere o que já está instalado.
-
-### Mais de uma IA no mesmo trabalho
-O Claude planeja, decide e confere. O Codex (OpenAI) revisa as mudanças importantes e também constrói partes já decididas, com o modelo escolhido pela criticidade. O Gemini (Google) entra como terceira opinião em revisões pontuais. Quem fez nunca é quem aprova.
-
-### Segurança dos projetos
-Varredura de segredos e de código inseguro (separando o que está versionado do que é só local e juntando o mesmo segredo num achado só), auditoria do projeto (OWASP, dependências, segredos) e um roteiro de teste de invasão contra o sistema rodando na própria máquina.
-
-### Memória e continuidade
-Retomada entre sessões (onde paramos, o que falta) e troca de turno com outra ferramenta de IA quando o limite de uso acaba. Quando a conversa fica longa, o kit salva o ponto e avisa a hora de limpar, e a próxima começa de onde a anterior parou.
-
-### Site conferido como uma pessoa usaria
-Antes de publicar, scripts abrem a página no navegador, rolam quadro a quadro, usam só o teclado, passam o mouse e medem várias larguras. Procuram botão coberto, link morto, letra cortada no meio da animação e movimento em excesso.
-
-### Publicação com vitrine
-Envia o repositório e, quando o projeto pede, gera uma vitrine pública separada, sem histórico e com varredura de dados sensíveis antes de publicar. Sites publicados saem com cabeçalhos de segurança (CSP) e a publicação é barrada se o build levar `.git`, `.env` ou mapas de código.
-
-### Licenças em ordem
-Cada arquivo de terceiros tem origem, commit e licença registrados, com crédito no `NOTICE`.
+| Parte | Para que serve |
+|---|---|
+| Agentes por função | planejar, executar, revisar, pesquisar, testar: cada um com o modelo que a tarefa pede |
+| Crítico que não viu o trabalho | quem julga uma tela não sabe como ela foi feita |
+| Contexto sob medida | liga só os plugins que o projeto usa |
+| Medição de custo | mostra quanto cada sessão e cada modelo gastou |
+| Mais de uma IA | o Claude planeja e confere, o Codex constrói e revisa, o Gemini dá uma terceira opinião |
+| Segurança | varredura de segredos, de código e de skills de terceiros |
+| Memória | a próxima conversa começa de onde a anterior parou |
+| Site conferido como uma pessoa usaria | scripts abrem a página, rolam, clicam e medem antes de publicar |
 
 ---
 
-## Plugins
+## Estrutura
 
-| Plugin | O que tem |
-|---|---|
-| **núcleo** | agentes por função, memória, publicação, roteamento de modelo e verificação de segurança |
-| **banco** | boas práticas de Postgres, selecionadas de projeto aberto |
-| **segurança** | código seguro no backend e no frontend, varredura de segredos e de código, auditoria (OWASP, dependências) e teste de invasão local |
-| **landing pages** | fluxo completo de landing page, da coleta à publicação, com skills de design travadas por etapa, crítico visual e cenas 3D no Blender |
-| **estúdio de design** | estudos de movimento em React + GSAP, testados no computador, no celular e com movimento reduzido |
-| **telas de sistema** | telas em React prontas para adaptar (resumo, cadastro, pedidos, contas, agenda, quadro e relatório), com padrões brasileiros testados (CPF, CNPJ, CEP, dinheiro, datas), e 53 paletas de cor numa galeria para ver, mudar e copiar |
-| **mapa do código** | grafo do código que o agente consulta antes de abrir dezenas de arquivos |
+```mermaid
+flowchart TB
+    N["Núcleo<br/>agentes, memória, roteamento, publicação"]
+    N --> LP["Landing pages"]
+    N --> UI["Telas de sistema"]
+    N --> MV["Estudo de movimento"]
+    N --> SEG["Segurança"]
+    N --> BD["Banco"]
+    N --> MAPA["Mapa do código"]
+```
 
-O método de trabalho (conversa inicial, causa antes do conserto, teste antes do código e prova) é do próprio kit.
+O núcleo vale em todo projeto; os outros plugins ligam conforme o que o projeto é.
+
+---
+
+## Problemas reais e como resolvi
+
+| Problema | Decisão | Por quê |
+|---|---|---|
+| Usar o modelo mais caro para tudo | Cada parte do pedido vai para o modelo que a dificuldade dela pede | O custo acompanha a parte, não o pedido inteiro |
+| A IA aprova o próprio trabalho | Quem fez nunca é quem aprova, e o crítico não sabe como foi feito | Quem conhece a história da tela perdoa o defeito |
+| Instrução demais atrapalha o agente | Um hook lê o projeto e liga só o que serve | Contexto limpo dá resposta melhor e mais barata |
+| Skill de terceiro pode trazer código malicioso | Toda skill é verificada, inclusive os scripts dentro dela, antes de ser usada | Instrução de IA também é porta de entrada |
+| A conversa enche e o assunto se perde | O ponto é salvo em arquivo e a próxima conversa retoma dele | O trabalho não depende da memória de uma sessão |
+| Site que passa no teste e está feio no uso | Scripts usam a página como uma pessoa: rolam, clicam, usam teclado e celular | Teste de código não vê letra cortada nem botão coberto |
 
 ---
 
