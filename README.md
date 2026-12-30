@@ -17,7 +17,9 @@ Junta projetos abertos conhecidos (skills e agentes da comunidade) com uma camad
 |---|---|
 | **7** plugins | núcleo, landing pages, telas de sistema, estúdio de movimento, segurança, banco e mapa do código |
 | **10** agentes por função | cada um com modelo e nível de esforço próprios; só existe agente que sabe, usa ou deixa de ver algo diferente |
+| **32** skills | instruções prontas por assunto, que só entram na conversa quando o assunto aparece |
 | **2.500+** testes | rodados no computador antes de cada envio |
+| **970+** envios de código | desde outubro de 2026 |
 
 ---
 
@@ -71,6 +73,44 @@ O núcleo vale em todo projeto; os outros plugins ligam conforme o que o projeto
 
 ---
 
+## O que acontece entre o pedido e a entrega
+
+```mermaid
+sequenceDiagram
+    actor U as Eu
+    participant C as Conversa principal
+    participant H as Ganchos
+    participant X as Quem executa
+    participant R as Quem revisa
+    U->>C: pedido
+    H-->>C: contexto do projeto e onde o trabalho parou
+    C->>C: decide o tamanho e quem faz
+    C->>X: ficha com arquivos, regra e o que é "pronto"
+    X-->>C: mudança e testes
+    C->>R: só o resultado, sem a história
+    R-->>C: falhas, com o lugar exato
+    C->>X: corrigir
+    H-->>C: barra comando perigoso, segredo ou envio não conferido
+    C-->>U: resultado e o que falta decidir
+```
+
+**Ganchos** são programas pequenos que rodam sozinhos em cada etapa. A regra importante vira gancho, porque instrução escrita pode ser esquecida e gancho não.
+
+### Quem faz cada parte
+
+```mermaid
+flowchart TD
+    Q{"Falta decidir<br/>alguma coisa?"}
+    Q -->|"sim"| F["Modelo mais forte"]
+    Q -->|"não"| M{"Precisa entender<br/>a regra?"}
+    M -->|"sim"| E["Executor<br/>com a ficha pronta"]
+    M -->|"não"| B["Modelo mais barato"]
+    B -->|"falhou"| E
+    E -->|"falhou duas vezes"| F
+```
+
+---
+
 ## Problemas reais e como resolvi
 
 | Problema | Decisão | Por quê |
@@ -94,6 +134,6 @@ O núcleo vale em todo projeto; os outros plugins ligam conforme o que o projeto
 
 ## Sobre o código
 
-O código é **privado**. Mostro a estrutura e trechos em entrevista.
+O código é **privado**. Em entrevista, mostro o kit funcionando, a estrutura e trechos do código.
 
 Contato: [LinkedIn](https://www.linkedin.com/in/neemiasjls/)
